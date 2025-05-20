@@ -1,0 +1,5 @@
+string package
+string node
+bool state
+---
+bool result

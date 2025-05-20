@@ -1,0 +1,14 @@
+nodes:
+  - name: first
+    class: NodeClass
+    file: first
+    package: fuck
+    num: 0
+    vir: [0]
+  - name: end
+    class: receive
+    file: end
+    package: fuck
+    num: 5
+    vir: [5]
+  

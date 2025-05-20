@@ -1,0 +1,25 @@
+nodes:
+  - name: second
+    class: NodeClass
+    file: second
+    package: fuck
+    num: 1
+    vir: [1]
+  - name: third
+    class: NodeClass
+    file: third
+    package: fuck
+    num: 2
+    vir: [2]
+  - name: fourth
+    class: NodeClass
+    file: fourth
+    package: fuck
+    num: 3
+    vir: [3]
+  - name: fifth
+    class: NodeClass
+    file: fifth
+    package: fuck
+    num: 4
+    vir: [4]
