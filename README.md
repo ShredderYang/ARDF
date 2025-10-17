@@ -58,7 +58,9 @@ The Node configuration of the ROS application is written into three YAML files, 
 For each directed edge, the numerical values contained therein represent the IDs of virtual nodes — the first value corresponds to the sending node, and the second to the receiving node. The directed acyclic graph (DAG) can be constructed directly based on these directed edges.  
 > [!NOTE]
 > "Virtual node ID" refers to the unique identifier of the virtual node abstracted from the original ROS node, which is consistent with the "vir" parameter defined in the earlier node configuration.
+
 <img width="150" height="116" alt="image" src="https://github.com/user-attachments/assets/cd770608-a89f-4c75-a3d6-6bd2612b7f42" />  
+
 Thus, the collected basic data and information can be used as the basic data of nodes. An adjacency matrix is constructed based on the relationships between edges, and the critical path is obtained through topological sorting.  
 
 ### 3.Establish the Shortest Path Model and Solve It
