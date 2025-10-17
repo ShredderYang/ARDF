@@ -35,7 +35,7 @@ A variable \( x_i \) is created to indicate the deployment location of node \( i
 * For **general-purpose computational nodes**:  Support deployment on both local devices and edge devices, so \( x_i \in \{0, 1\} \).
   * \( x_i = 0 \): The node is deployed on the local device.
   * \( x_i = 1 \): The node is deployed on the edge server.
-  * 
+    
 The configuration parameters of the two node types (including hardware dependency attributes and deployment rules) are separately written into a YAML configuration file for unified management and calling.
 ***YAML file format***
 * **name**: Represents the node name.
