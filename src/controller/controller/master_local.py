@@ -216,7 +216,7 @@ class Master_local(Node):
         self.size_etl=[]
         self.time_lte=[]
         self.time_etl=[]
-        self.lcp=None
+        self.NDD=None
 
     def current_time(self):
         time=self.get_clock().now()
@@ -671,7 +671,7 @@ class Master_local(Node):
 
         print("Total Value =", pulp.value(prob.objective))
 
-        print("结果：", non_d_n_deployment)
+        print("result:", non_d_n_deployment)
         return non_d_n_deployment
     
     #Timer callback function for updating the policy
@@ -703,12 +703,15 @@ class Master_local(Node):
         critical_path=self.find_critical_path(matrix,now_vir_node_deployment)
         #Access to node deployment scenarios
         non_node_deployment_new=self.binary_integer_programming(critical_path,pre_time_lte,pre_time_etl)
-
+        #找到节点部署之间的不同
         change_index=find_different_indices(non_node_deployment_new,self.ndd_deployment)
+        #每次只卸载一个节点到边缘端，但是从边缘端节迁移到本地端的点都要
+        flag=0
         for i in change_index:
-            if self.ndd_deployment[i]==0:
+            if self.ndd_deployment[i]==0 and  flag==0:
                 self.destroy_node_process(self.ndd_nodes[i])
                 self.send_node_control_request(self.ndd_packages[i],self.ndd_nodes[i],True)
+                flag=1
             else:
                 self.send_node_control_request(self.ndd_packages[i],self.ndd_nodes[i],False)
                 self.create_node_process(self.ndd_packages[i],self.ndd_nodes[i],True)
@@ -743,7 +746,7 @@ def main(args=None):
     #------------------------------------------------
     #Step 1：Data collection
     #Starting Device Dependency Nodes
-    
+    #收集基础数据，为第一轮决策做准备
     #Capture remaining CPU utilization
     idle_cpu=[]
     idle_mm=[]
@@ -869,7 +872,8 @@ def main(args=None):
     matrix=local.Create_the_adjacency_matrix(vir_node_deployment_init,local.ct_same,local.ct_ltoe,local.ct_etol)
     #Finding the DAG critical path based on the adjacency matrix
     critical_path=local.find_critical_path(matrix,vir_node_deployment_init)
-    local.lcp=critical_path
+    #这里记录的应该是当前的节点部署决策，如果两个节点部署决策不同，则进一步执行接下来的
+    # local.lcp=critical_path
     #Calculate the execution time of the DAG
     DAG_etime=local.get_critical_path_time(critical_path)
     print("execution time of the DAG: ", DAG_etime)
