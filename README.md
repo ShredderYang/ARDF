@@ -43,12 +43,12 @@ The configuration parameters of the two node types (including hardware dependenc
 * **package**: Represents the package name where the node is located.
 * **num**: Represents the node number.
 * **vir**: Represents the virtual node number mapped by the current node.
-The information required to run a node includes the package name and node name. Other information is collected and retained because the node running method in previous versions was different, and it has not been removed yet.
-<img width="236" height="140" alt="image" src="https://github.com/user-attachments/assets/6ffeab99-220c-4dc5-bb3f-dcb415a90cde" />】
+The information required to run a node includes the package name and node name. Other information is collected and retained because the node running method in previous versions was different, and it has not been removed yet.  
+<img width="236" height="140" alt="image" src="https://github.com/user-attachments/assets/6ffeab99-220c-4dc5-bb3f-dcb415a90cde" />
 
 ### 2.Model the ROS Application as A DAG Model
 Each ROS node may execute different functions corresponding to multiple distinct tasks. We consider that such a ROS node encompasses multiple different functional modules. Herein, we abstract each function of the ROS node into a virtual node, which serves as a basic node constituting the Directed Acyclic Graph (DAG). During the execution process, the execution time of each virtual node is collected independently.
-To put it simply, each executable component within the original node is treated as an individual (virtual) node, and data collection is performed for each separately.  
+To put it simply, each executable component within the original node is treated as an individual (virtual) node, and data collection is performed for each separately.    
 The Node configuration of the ROS application is written into three YAML files, which are respectively:
 - Node configuration for the device-dependent node set
 - Node configuration for the general computing node set
