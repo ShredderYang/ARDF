@@ -58,7 +58,7 @@ The Node configuration of the ROS application is written into three YAML files, 
 For each directed edge, the numerical values contained therein represent the IDs of virtual nodes — the first value corresponds to the sending node, and the second to the receiving node. The directed acyclic graph (DAG) can be constructed directly based on these directed edges.  
 > [!NOTE]
 > "Virtual node ID" refers to the unique identifier of the virtual node abstracted from the original ROS node, which is consistent with the "vir" parameter defined in the earlier node configuration.
-<img width="150" height="116" alt="image" src="https://github.com/user-attachments/assets/cd770608-a89f-4c75-a3d6-6bd2612b7f42" />
+<img width="150" height="116" alt="image" src="https://github.com/user-attachments/assets/cd770608-a89f-4c75-a3d6-6bd2612b7f42" />  
 Thus, the collected basic data and information can be used as the basic data of nodes. An adjacency matrix is constructed based on the relationships between edges, and the critical path is obtained through topological sorting.  
 
 ### 3.Establish the Shortest Path Model and Solve It
@@ -78,7 +78,7 @@ Initially, we intended to directly use the communication data between nodes to e
 Actually, it's just two nodes driving the other nodes. First, you need to set up a ROS2 workspace, then place the two packages—`controller` and `controller_api`—into the `src` directory. Within the `controller` package, `master_local` represents the node running on the local machine, and `master_edge` represents the node running on the edge device. These two nodes are the main ones, and each is responsible for controlling the execution and termination of other nodes.  
 For launching controlled nodes, I ultimately chose to use the `execvp` function from Python's `os` module to spawn node processes. (I recently realized that `os.execvp` replaces the current process with a new one—but somehow it works fine for me... the main process doesn't seem to get replaced, and logs from all these nodes are outputting normally...)
 
-<img width="738" height="360" alt="image" src="https://github.com/user-attachments/assets/fdc54210-399b-4d96-a95a-12787b6ddeef" />
+<img width="738" height="360" alt="image" src="https://github.com/user-attachments/assets/fdc54210-399b-4d96-a95a-12787b6ddeef" />  
 
 These two nodes communicate with each other using both topics and services. After the local node finishes reading three YAML files, it sends information about the nodes that need to run on the edge side to the edge node, so the edge node knows which nodes it should manage and launch.
 The local node collects execution times and communication times via topic subscriptions. Specifically, a closure was designed to dynamically create corresponding subscribers and callback functions based on the EDGE information read from the YAML files. Execution times are collected in a similar manner.
@@ -91,10 +91,10 @@ Then, data from general-purpose computing nodes is collected: the nodes in the s
 Both execution and communication data at runtime are obtained via topic-based communication. At regular intervals, each node sends the accumulated communication times and execution times to the local controller node, as illustrated below. Typically, the timer interval for this reporting is determined based on the publishing frequency of the topic sent from virtual node 0 to virtual node 3—usually set as a multiple of that time interval.  
 This approach is designed to prevent multiple nodes from repeatedly sending data to the local controller node simultaneously, which could otherwise congest the communication channel.
 
-<img width="606" height="64" alt="image" src="https://github.com/user-attachments/assets/95472db2-0e5a-41a5-9f04-e05c06609830" />
-<img width="290" height="102" alt="image" src="https://github.com/user-attachments/assets/5cf8cf35-435a-4bc4-a326-44434992706a" />
-<img width="706" height="58" alt="image" src="https://github.com/user-attachments/assets/03a2d69d-18b7-48e0-aa8b-fa0794b00a3f" />
-<img width="660" height="282" alt="image" src="https://github.com/user-attachments/assets/897a3533-3589-4f2f-89af-67b11146fb76" />
+<img width="606" height="64" alt="image" src="https://github.com/user-attachments/assets/95472db2-0e5a-41a5-9f04-e05c06609830" />  
+<img width="290" height="102" alt="image" src="https://github.com/user-attachments/assets/5cf8cf35-435a-4bc4-a326-44434992706a" />  
+<img width="706" height="58" alt="image" src="https://github.com/user-attachments/assets/03a2d69d-18b7-48e0-aa8b-fa0794b00a3f" />  
+<img width="660" height="282" alt="image" src="https://github.com/user-attachments/assets/897a3533-3589-4f2f-89af-67b11146fb76" />  
 
 ### 3.Node Deployment 
 The deployment decisions for all general-purpose computing nodes can be obtained using a binary integer programming (BIP) approach. By comparing the newly computed optimal deployment decision with the current node deployment configuration, the node with the smallest ID that differs between the two configurations is identified for offloading.  
