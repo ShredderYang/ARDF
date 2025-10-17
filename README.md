@@ -95,8 +95,8 @@ This approach is designed to prevent multiple nodes from repeatedly sending data
 
 <img width="606" height="64" alt="image" src="https://github.com/user-attachments/assets/95472db2-0e5a-41a5-9f04-e05c06609830" />  
 
-<img width="290" height="102" alt="image" src="https://github.com/user-attachments/assets/5cf8cf35-435a-4bc4-a326-44434992706a" />  
-
+<img width="784" height="100" alt="image" src="https://github.com/user-attachments/assets/4874a2c2-060a-48f5-9a35-f0ba97098eaa" />
+ 
 <img width="706" height="58" alt="image" src="https://github.com/user-attachments/assets/03a2d69d-18b7-48e0-aa8b-fa0794b00a3f" />  
 
 <img width="660" height="282" alt="image" src="https://github.com/user-attachments/assets/897a3533-3589-4f2f-89af-67b11146fb76" />  
