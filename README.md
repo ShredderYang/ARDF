@@ -44,7 +44,7 @@ The configuration parameters of the two node types (including hardware dependenc
 * **num**: Represents the node number.
 * **vir**: Represents the virtual node number mapped by the current node.
 The information required to run a node includes the package name and node name. Other information is collected and retained because the node running method in previous versions was different, and it has not been removed yet.  
-<img width="236" height="140" alt="image" src="https://github.com/user-attachments/assets/6ffeab99-220c-4dc5-bb3f-dcb415a90cde" />
+<img width="236" height="140" alt="image" src="https://github.com/user-attachments/assets/6ffeab99-220c-4dc5-bb3f-dcb415a90cde" />  
 
 ### 2.Model the ROS Application as A DAG Model
 Each ROS node may execute different functions corresponding to multiple distinct tasks. We consider that such a ROS node encompasses multiple different functional modules. Herein, we abstract each function of the ROS node into a virtual node, which serves as a basic node constituting the Directed Acyclic Graph (DAG). During the execution process, the execution time of each virtual node is collected independently.
@@ -92,8 +92,11 @@ Both execution and communication data at runtime are obtained via topic-based co
 This approach is designed to prevent multiple nodes from repeatedly sending data to the local controller node simultaneously, which could otherwise congest the communication channel.
 
 <img width="606" height="64" alt="image" src="https://github.com/user-attachments/assets/95472db2-0e5a-41a5-9f04-e05c06609830" />  
+
 <img width="290" height="102" alt="image" src="https://github.com/user-attachments/assets/5cf8cf35-435a-4bc4-a326-44434992706a" />  
+
 <img width="706" height="58" alt="image" src="https://github.com/user-attachments/assets/03a2d69d-18b7-48e0-aa8b-fa0794b00a3f" />  
+
 <img width="660" height="282" alt="image" src="https://github.com/user-attachments/assets/897a3533-3589-4f2f-89af-67b11146fb76" />  
 
 ### 3.Node Deployment 
