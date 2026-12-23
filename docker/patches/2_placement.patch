@@ -1,0 +1,37 @@
+diff --git a/src/controller/controller/ip.py b/src/controller/controller/ip.py
+index e80a055..2c5c882 100644
+--- a/src/controller/controller/ip.py
++++ b/src/controller/controller/ip.py
+@@ -48,8 +48,8 @@ def add_xor_constraint(prob, a, b, result):
+ def add_tau_constraint(prob,a,et_etl,b,et_lte,xor,result):
+     M = 1e6
+     prob += result <= M * xor  # z_i <= M * y_i
+-    prob += result <= a * et_lte + b * et_etl
+-    prob += result >= a * et_lte + b * et_etl - M * (1 - xor)
++    prob += result <= a * et_etl + b * et_lte
++    prob += result >= a * et_etl + b * et_lte - M * (1 - xor)
+ 
+ #The objective function,x denotes the set of critical paths
+ def objective_function(vir_node_deployment,xor_result,critical_path,v_et,ct_same,tau_result):
+diff --git a/src/controller/controller/master_local.py b/src/controller/controller/master_local.py
+index ea665d9..cb9ce9b 100644
+--- a/src/controller/controller/master_local.py
++++ b/src/controller/controller/master_local.py
+@@ -348,7 +348,7 @@ class Master_local(Node):
+         if len(self.et[node_num])!=0 and sum(self.et[node_num])>0:
+             # self.get_logger().info(f'node_num{str(node_num)}:{str(self.et[node_num])}')
+             if self.vir_node_deployment_now[node_num]==0 :
+-                self.et_edge[node_num]=statistics.mean(self.et[node_num])
++                self.et_local[node_num]=statistics.mean(self.et[node_num])
+                 # if self.et_local[node_num]==0:
+                 #     self.et_local[node_num]=mean(self.et[node_num])
+                 # else:
+@@ -649,7 +649,7 @@ class Master_local(Node):
+         print("xor_result:", xor_result)
+         for i in range(len(critical_path) - 1):
+             add_xor_constraint(prob, vir_node_deployment[i], vir_node_deployment[i + 1], xor_result[i])
+-            add_tau_constraint(prob, vir_node_deployment[i], ct_etol[i][i+1], vir_node_deployment[i+1], ct_ltoe[i][i+1],xor_result[i],tau_result)
++            add_tau_constraint(prob, vir_node_deployment[i], ct_etol[i][i+1], vir_node_deployment[i+1], ct_ltoe[i][i+1],xor_result[i],tau_result[i])
+ 
+ 
+ 

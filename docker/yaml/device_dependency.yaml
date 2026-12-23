@@ -1,0 +1,14 @@
+nodes:
+  - name: first
+    class: NodeClass
+    file: first
+    package: ardf_demo_tasks
+    num: 0
+    vir: [0]
+  - name: end
+    class: receive
+    file: end
+    package: ardf_demo_tasks
+    num: 5
+    vir: [5]
+  

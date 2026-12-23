@@ -1,0 +1,24 @@
+diff --git a/src/controller/controller/master_local.py b/src/controller/controller/master_local.py
+index f21ed7f..4ffc32b 100644
+--- a/src/controller/controller/master_local.py
++++ b/src/controller/controller/master_local.py
+@@ -692,8 +692,8 @@ class Master_local(Node):
+         pre_time_lte=[[ 0 for _ in range(self.vir_V)] for _ in range(self.vir_V)]
+         pre_time_etl=[[ 0 for _ in range(self.vir_V)] for _ in range(self.vir_V)]
+         for u,v in self.topic:
+-            pre_time_lte[u][v]=predict_y(m_lte,b_lte,self.ct_size[u][v])
+-            pre_time_etl[u][v]=predict_y(m_etl,b_etl,self.ct_size[u][v])
++            pre_time_lte[u][v]=max(1e-6,predict_y(m_lte,b_lte,self.ct_size[u][v]))
++            pre_time_etl[u][v]=max(1e-6,predict_y(m_etl,b_etl,self.ct_size[u][v]))
+         #Updating of execution time data
+         for i in range(self.vir_V):
+             self.update_et(i)
+@@ -891,7 +891,7 @@ def main(args=None):
+ 
+     local.get_logger().info("Node Initialization Deployment Completed")
+     #Create timers for updating node deployment policies
+-    local.tmr=local.create_timer(int(DAG_etime*0.75),local.tmr_cb)
++    local.tmr=local.create_timer(max(10,int(DAG_etime*0.75)),local.tmr_cb)
+ 
+     while rclpy.ok():
+         rclpy.spin_once(local)
