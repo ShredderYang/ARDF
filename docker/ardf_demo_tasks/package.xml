@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ardf_demo_tasks</name>
+  <version>0.0.1</version>
+  <description>Synthetic task chain used by the ARDF demo (replication stand-in)</description>
+  <maintainer email="replication@example.com">replication</maintainer>
+  <license>Apache-2.0</license>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>controller_api</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

@@ -1,0 +1,25 @@
+nodes:
+  - name: second
+    class: NodeClass
+    file: second
+    package: ardf_demo_tasks
+    num: 1
+    vir: [1]
+  - name: third
+    class: NodeClass
+    file: third
+    package: ardf_demo_tasks
+    num: 2
+    vir: [2]
+  - name: fourth
+    class: NodeClass
+    file: fourth
+    package: ardf_demo_tasks
+    num: 3
+    vir: [3]
+  - name: fifth
+    class: NodeClass
+    file: fifth
+    package: ardf_demo_tasks
+    num: 4
+    vir: [4]

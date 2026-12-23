@@ -1,0 +1,30 @@
+diff --git a/src/controller/controller/master_local.py b/src/controller/controller/master_local.py
+index cb9ce9b..f21ed7f 100644
+--- a/src/controller/controller/master_local.py
++++ b/src/controller/controller/master_local.py
+@@ -206,7 +206,7 @@ class Master_local(Node):
+         #--------------------------------------------------
+         #Programs related to double-ended communication
+         #Controlling the startup of edge-side nodes
+-        self.node_control_client=self.create_client(NodeControl,'node_control')
++        self.node_control_client=self.create_client(NodeControl,'node_control',callback_group=cb_group)
+         #Used to capture double-ended communication time for linear programming
+         self.LRdata_client=self.create_client(LRdata,'LR_data',callback_group=cb_group)
+ 
+@@ -676,6 +676,7 @@ class Master_local(Node):
+     
+     #Timer callback function for updating the policy
+     def tmr_cb(self):
++        self.vir_node_deployment_now=self.act_node_mapping_vir_node_deployment()
+         self.data_for_IR()
+         #Dual-end communication data to obtain data for linear programming
+         #It was intended to rely only on communication data between nodes for collection, but there are problems
+@@ -712,7 +713,7 @@ class Master_local(Node):
+                 self.destroy_node_process(self.ndd_nodes[i])
+                 self.send_node_control_request(self.ndd_packages[i],self.ndd_nodes[i],True)
+                 flag=1
+-            else:
++            elif self.ndd_deployment[i]==1:
+                 self.send_node_control_request(self.ndd_packages[i],self.ndd_nodes[i],False)
+                 self.create_node_process(self.ndd_packages[i],self.ndd_nodes[i],True)
+                 self.ndd_process[i].start()

@@ -1,0 +1,22 @@
+diff --git a/src/controller/controller/master_local.py b/src/controller/controller/master_local.py
+index 522f74b..ea665d9 100644
+--- a/src/controller/controller/master_local.py
++++ b/src/controller/controller/master_local.py
+@@ -728,7 +728,7 @@ def main(args=None):
+     rclpy.init(args=args) #Initialize rclpy
+     local =Master_local("local")
+ 
+-    data_acquisition=True
++    data_acquisition=False
+     #------------------------------------------------
+     #Step 0: Create device dependent nodes
+     for index in range(len(local.dd_nodes)):
+@@ -884,7 +884,7 @@ def main(args=None):
+     for index,i in enumerate(non_node_deployment_new):
+         if i==0:
+             local.create_node_process(local.ndd_packages[index],local.ndd_nodes[index],True)
+-            local.ndd_process[index].strat()
++            local.ndd_process[index].start()
+         else:
+             local.send_node_control_request(local.ndd_packages[index],local.ndd_nodes[index],True)
+ 
